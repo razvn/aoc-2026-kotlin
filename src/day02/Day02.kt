@@ -33,8 +33,8 @@ object Day02 : Day<Int, Int, List<Char>> {
     }
 
     override fun part2(input: List<String>): Int {
-        val WAYPOINTS = mapOf('r' to 6, 'o' to 1, 'y' to 2, 'g' to 3, 'b' to 4, 'v' to 5)
-        val program = decodeData(input).sortedByDescending { WAYPOINTS[it] ?: error("Invalid character $it") }
+        val waypointMap = mapOf('r' to 6, 'o' to 1, 'y' to 2, 'g' to 3, 'b' to 4, 'v' to 5)
+        val program = decodeData(input).sortedByDescending { waypointMap[it] ?: error("Invalid character $it") }
         return calcDistance(program)
     }
 
