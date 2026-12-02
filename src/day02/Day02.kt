@@ -40,21 +40,14 @@ object Day02 : Day<Int, Int, List<Char>> {
 
     private fun calcDistance(program: List<Char>): Int {
         var currentIndex = 0
-        var distance = 0
-        val workString = WAYPOINTS + WAYPOINTS
-        program.forEach { c ->
-            val indexCurrent = workString.indexOf(c, currentIndex + 1)
-            if (indexCurrent > 0) {
-                distance += indexCurrent - currentIndex
-                currentIndex = indexCurrent
-            } else {
-                error("Invalid character $c")
+        return program.sumOf { c ->
+            val nextIndex = WAYPOINTS.indexOf(c).takeIf { it >= 0 }
+                ?: error("Invalid character $c")
+            val distance = (nextIndex - currentIndex).let {
+                if (it == 0) WAYPOINTS.length else (it + WAYPOINTS.length) % WAYPOINTS.length
             }
-            if (indexCurrent >= WAYPOINTS.length) {
-                currentIndex -= WAYPOINTS.length
-            }
+            currentIndex = nextIndex
+            distance
         }
-
-        return distance
     }
 }
