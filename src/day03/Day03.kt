@@ -6,7 +6,6 @@ import checkTest
 import readInput
 import readTest
 import runPart
-import kotlin.math.absoluteValue
 
 fun main() {
     val day = Day03
@@ -33,44 +32,24 @@ object Day03 : Day<Int, Int, List<Coordinates>> {
         }.flatten()
     }
 
-    override fun part1(input: List<String>): Int {
-        val trees = decodeData(input)
+    override fun part1(input: List<String>) = countSquares(decodeData(input), rotated = false)
 
-        val squares = trees.map { tree ->
-            tree to calcSquares(tree, trees.filter { it.y >= tree.y })
-        }.toMap()
-        return squares.values.sum()
-    }
+    override fun part2(input: List<String>) = countSquares(decodeData(input), rotated = true)
 
-    private fun calcSquares(a: Coordinates, trees: List<Coordinates>): Int {
-        val nbOfSquares = trees
-            .filter { it.y == a.y  && it.x > a.x }
-            .map { b ->
-                val distace = a.distanceTo(b).x.absoluteValue
-                val c = trees.firstOrNull { it.x == a.x && it.y == a.y + distace }
-                if (c == null)  0 else {
-                    val d = trees.firstOrNull { it.x == a.x + distace && it.y == a.y + distace }
-                    if (d == null)  0 else 1
-                }
-        }
-
-        return nbOfSquares.sum()
-    }
-
-    override fun part2(input: List<String>): Int {
-        val trees = decodeData(input)
+    private fun countSquares(trees: List<Coordinates>, rotated: Boolean): Int {
         val treeSet = trees.toSet()
-        val size = (trees.maxOfOrNull { maxOf(it.x, it.y) } ?: 0)
+        val size = trees.maxOfOrNull { maxOf(it.x, it.y) } ?: 0
+        val dys = if (rotated) 0..size else 0..0
 
         return trees.sumOf { a ->
-            var count = 0
-            for (dx in 1..size) for (dy in 0..size) {
-                val b = Coordinates(a.x + dx, a.y + dy)
-                val c = Coordinates(b.x - dy, b.y + dx)
-                val d = Coordinates(a.x - dy, a.y + dx)
-                if (b in treeSet && c in treeSet && d in treeSet) count++
+            (1..size).sumOf { dx ->
+                dys.count { dy ->
+                    val b = Coordinates(a.x + dx, a.y + dy)
+                    val c = Coordinates(b.x - dy, b.y + dx)
+                    val d = Coordinates(a.x - dy, a.y + dx)
+                    b in treeSet && c in treeSet && d in treeSet
+                }
             }
-            count
         }
     }
 }
