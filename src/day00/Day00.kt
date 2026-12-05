@@ -9,7 +9,7 @@ import java.time.LocalDateTime
 
 fun main() {
     val day = Day00
-    println("\n===== AOC 2025 : ${day.nb} : ${LocalDateTime.now()} =====\n")
+    println("\n===== AOC 2026 : ${day.nb} : ${LocalDateTime.now()} =====\n")
 
     //Test input
     val testInput = readTest(day.nb)
