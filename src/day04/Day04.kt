@@ -1,6 +1,5 @@
 package day04
 
-import Coordinates
 import Day
 import checkTest
 import readInput
