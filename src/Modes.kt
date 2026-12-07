@@ -1,6 +1,7 @@
 import kotlin.math.absoluteValue
 
 data class Coordinates(val x: Int, val y: Int) {
+
     fun xDistanceTo(other: Coordinates) = x - other.x
     fun yDistanceTo(other: Coordinates) = y - other.y
 
@@ -25,5 +26,10 @@ data class Coordinates(val x: Int, val y: Int) {
     operator fun plus(other: Coordinates) = Coordinates(x + other.x, y + other.y)
 
     operator fun times(value: Int) = Coordinates(x * value, y * value)
+    operator fun div(i: Int): Coordinates  = Coordinates(x / i, y / i)
+
+    companion object {
+        val zero: Coordinates = Coordinates(0, 0)
+    }
 }
 
