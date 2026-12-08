@@ -1,6 +1,5 @@
 package day07
 
-import Coordinates
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import readTest
@@ -18,11 +17,11 @@ class Day07Test {
 
  @Test
  fun testPart1() {
-  assertEquals("10185,13797", day.part1String(input))
+  assertEquals("10185,13797", day.part1(input))
  }
 
  @Test
  fun testPart2() {
-  assertEquals(0, day.part2(input))
+  assertEquals("", day.part2(input))
  }
 }

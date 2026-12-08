@@ -14,16 +14,16 @@ fun main() {
 
     //Test input
     val testInput = readTest(day.nb)
-    checkTest(day::part1String, testInput, "10185,13797")
-    checkTest(day::part2, testInput, 0)
+    checkTest(day::part1, testInput, "10185,13797")
+    checkTest(day::part2, testInput, "")
 
     val input = readInput(day.nb)
-    runPart(day::part1String, input)  // Part 1: 10185,13797
-    runPart(day::part2String, input)  // Part 2:
+    runPart(day::part1, input)  // Part 1: 10185,13797
+    runPart(day::part2, input)  // Part 2:
 }
 
 
-object Day07 : Day<Int, Int, Map<String, Day07.Location>> {
+object Day07 : Day<String, String, Map<String, Day07.Location>> {
     class Location(
         val name: String,
         var coord: Coordinates = Coordinates.zero,
@@ -89,25 +89,15 @@ object Day07 : Day<Int, Int, Map<String, Day07.Location>> {
         return locations.toMap()
     }
 
-    fun part1String(input: List<String>): String {
+    override fun part1(input: List<String>): String {
         val locations = decodeData(input)
         val shovel = locations["SHOVEL"]!!
 
         return shovel.realCoord().let { "${it.x},${it.y}" }
     }
 
-    fun part2String(input: List<String>): String {
+    override fun part2(input: List<String>): String {
         val locations = decodeData(input)
         return ""
-    }
-
-    override fun part1(input: List<String>): Int {
-
-        return 0
-    }
-
-    override fun part2(input: List<String>): Int {
-
-        return 0
     }
 }
